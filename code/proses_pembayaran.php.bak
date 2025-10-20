@@ -1,0 +1,19 @@
+<?php
+session_start();
+require_once 'conn.php';
+$db = new Database;
+$conn = $db->conn;
+
+$idOrder = (int)$_POST['id_order'];
+$metode  = $_POST['metode_pembayaran'];
+
+// Update order
+$sql = "UPDATE orders SET metode_pembayaran = ?, status = 'Diproses' WHERE id_order = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("si", $metode, $idOrder);
+$stmt->execute();
+
+echo "<script>
+  alert('Pembayaran berhasil dikonfirmasi!');
+  window.location='riwayat_order.php';
+</script>";
